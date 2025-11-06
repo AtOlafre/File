@@ -1,0 +1,58 @@
+network
+pacman -S dhclient dnsmasq qthtool iwd modemmanger networkmanager networkmanager-openvpn nss-mdns usb_modeswitch wpa_supplicant wireless-regdb
+
+firewall
+pacman -S ufw gufw
+
+bluetooth
+pacman -S bluez bluez-hid2hci bluez-libs bluez-utils bluex-obex
+
+packages managent
+pacman -S pacman-contrib pkgfile rebulid-detector reflector
+
+dektop integration
+pacman -S accountsservice bash-completion ffmpegthumbnailer gst-libav gst-plugins-pipewire gst-plugins-bad gst-plugins-ugly libdvdcss libgsf libopenraw mlocate poppler-glib xdg-user-dirs xdg-utils
+
+filesystem
+pacman -S efitools haveged nfs-utils nilfs-utils ntp smartmontools unrar unzip xz 7zip
+
+audio
+pacman -S alsa-firmware alsa-plugins alsa-utils pavucontrol pipewire-pulse wireplumber pipewire-alsa rtkit44
+
+hardware
+pacman -S dmidecode dmraid hdparm hwdetect isscsi mtools sg3-utils sof-firmware linux-firmware
+
+power
+pacman -S cpupower power-profiles-daemon upower
+
+CPU Microcode
+pacman -S amd-ucode intel-ucode
+
+uililities
+
+pacman -S keepassxc kvantum kvantum-qt5 qt5ct qt6ct ranger git --needed base base-devel gnome-screenshot galculator flatpak
+
+multimedia
+
+pacman -S gcolor3 gimp inkscape blender viewnior peek kdenlive obs-studio vlc handbrake
+
+office
+
+pacman -S libreoffice-still calibre pdfarranger manuskript 
+
+Web
+
+pacman -S vivaldi firefox firefox-developer-edition transmission-gtk thunderbird 
+
+
+git clone https://aur.archlinux.org/snapd.git
+cd snapd
+makepkg -si
+
+sudo systemctl enable --now snapd.apparmor.service
+sudo ln -s /var/lib/snapd/snap /snap
+
+
+git clone https://aur.archlinux.org/yay.git
+cd snapd
+makepkg -si
